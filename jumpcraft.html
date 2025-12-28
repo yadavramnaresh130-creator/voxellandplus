@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JumpCraft</title>
+<style>
+body{
+  margin:0;
+  background:#222;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+}
+canvas{
+  background:#111;
+  display:block;
+  margin:auto;
+}
+button{
+  padding:12px;
+  font-size:18px;
+  margin:5px;
+}
+</style>
+</head>
+<body>
+
+<h2>JumpCraft</h2>
+<canvas id="c" width="320" height="400"></canvas>
+
+<div>
+  <button onclick="move(-1)">⬅️</button>
+  <button onclick="jump()">⬆️</button>
+  <button onclick="move(1)">➡️</button>
+</div>
+
+<script>
+const c = document.getElementById("c");
+const x = c.getContext("2d");
+
+let p = {x:150,y:350,vy:0};
+let g = 0.7;
+let ground = 370;
+
+function loop(){
+  x.clearRect(0,0,320,400);
+
+  // ground
+  x.fillStyle="#0f0";
+  x.fillRect(0,ground,320,30);
+
+  // player
+  x.fillStyle="#f00";
+  x.fillRect(p.x,p.y,20,20);
+
+  p.y += p.vy;
+  p.vy += g;
+
+  if(p.y > ground-20){
+    p.y = ground-20;
+    p.vy = 0;
+  }
+
+  requestAnimationFrame(loop);
+}
+
+function move(d){
+  p.x += d*15;
+}
+function jump(){
+  if(p.y >= ground-20) p.vy = -12;
+}
+
+loop();
+</script>
+
+</body>
+</html>
